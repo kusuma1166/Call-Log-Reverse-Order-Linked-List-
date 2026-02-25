@@ -1,0 +1,65 @@
+class Node {
+    String name;
+    String date;
+    String time;
+    int duration;
+    Node next;
+    Node(String name, String date, String time, int duration) {
+        this.name = name;
+        this.date = date;
+        this.time = time;
+        this.duration = duration;
+        this.next = null;
+    }
+}
+public class Main {
+    static Node head = null;
+    static void insert(String name, String date, String time, int duration) {
+        Node newNode = new Node(name, date, time, duration);
+        if (head == null) {
+            head = newNode;
+        } else {
+            Node temp = head;
+            while (temp.next != null) {
+                temp = temp.next;
+            }
+            temp.next = newNode;
+        }
+    }
+    static void reverse() {
+        Node prev = null;
+        Node current = head;
+        Node next = null;
+        while (current != null) {
+            next = current.next;   
+            current.next = prev;   
+            prev = current;        
+            current = next;        
+        }
+        head = prev;   
+    }
+    static void display() {
+
+        Node temp = head;
+
+        while (temp != null) {
+            System.out.println(
+                "Name: " + temp.name +
+                ", Date: " + temp.date +
+                ", Time: " + temp.time +
+                ", Duration: " + temp.duration + " mins"
+            );
+            temp = temp.next;
+        }
+    }
+    public static void main(String[] args) {
+        insert("Kumar", "24-02-2026", "10:30", 5);
+        insert("Ravi", "24-02-2026", "11:00", 3);
+        insert("Anita", "24-02-2026", "12:15", 7);
+        System.out.println("Original Call Log:");
+        display();
+        reverse();
+        System.out.println("\nReversed Call Log:");
+        display();
+    }
+}
